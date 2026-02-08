@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Would You Date Me?</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #FAEEE6;
+        }
+
+        #content {
+            background-color: #FFC0CB;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            padding: 25px;
+            text-align: center;
+            width: 300px;
+        }
+
+        button {
+            font-size: 18px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            padding: 12px;
+            border: none;
+            cursor: pointer;
+            margin: 8px;
+            transition: 0.3s;
+        }
+
+        #yesButton { background-color: #4CAF50; color: white; }
+        #noButton { background-color: #f44336; color: white; }
+
+        button:hover {
+            box-shadow: 0 12px 20px rgba(0,0,0,0.24);
+        }
+
+        input {
+            padding: 10px;
+            width: 90%;
+            border-radius: 8px;
+            border: none;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+<div id="content">
+
+    <!-- NAME INTRO -->
+    <div id="nameSection">
+        <h2>HUYY HELLO 💕</h2>
+        <p> so what's your name? Ms. pretty</p>
+        <input type="text" id="nameInput" placeholder="Enter your name">
+        <button onclick="saveName()">Continue</button>
+    </div>
+
+    <!-- MAIN QUESTION -->
+    <div id="mainSection" style="display:none;">
+        <h2 id="question">Are you free this week?</h2>
+        <button id="yesButton">YES</button>
+        <button id="noButton">NO</button>
+        <p id="message"></p>
+    </div>
+
+    <!-- DATE OPTIONS -->
+    <div id="dateSection" style="display:none;">
+        <h2 id="dateQuestion"></h2>
+        <button onclick="chooseDate('Coffee ☕')">Coffee ☕</button>
+        <button onclick="chooseDate('Lunch 🍽️')">Lunch 🍽️</button>
+        <button onclick="chooseDate('Dinner 🌙')">Dinner 🌙</button>
+                <button onclick="chooseDate('Flowers only?')">something pink ?</button>
+
+
+    </div>
+
+</div>
+
+<script>
+    let noClickCount = 0;
+    let yesConfirm = false;
+    let userName = "";
+
+    function saveName() {
+        const input = document.getElementById("nameInput").value.trim();
+        if (input === "") {
+            alert(" PANGALAN MO PLS, Ms, pretty!😊");
+            return;
+        }
+        userName = input;
+        document.getElementById("nameSection").style.display = "none";
+        document.getElementById("mainSection").style.display = "block";
+        document.getElementById("question").innerText = ` Free ka ba this week? :(, ${userName}?`;
+    }
+
+    // NO BUTTON
+    document.getElementById('noButton').addEventListener('click', function() {
+        noClickCount++;
+
+        if (noClickCount >= 4 && noClickCount < 10) {
+            this.style.position = 'absolute';
+            this.style.left = Math.random() * window.innerWidth + 'px';
+            this.style.top = Math.random() * window.innerHeight + 'px';
+        } else if (noClickCount >= 10) {
+            document.getElementById('message').innerText = ' WEH DI NGA? 😅';
+        }
+    });
+
+    // YES BUTTON
+    document.getElementById('yesButton').addEventListener('click', function() {
+        if (!yesConfirm) {
+            document.getElementById('question').innerText = "WEHH DI NGA?";
+            document.getElementById('message').innerText = "Click mo nga ule ung yes kung di ka napilitan.. 😉";
+            yesConfirm = true;
+        } else {
+            document.getElementById("mainSection").style.display = "none";
+            document.getElementById("dateSection").style.display = "block";
+            document.getElementById("dateQuestion").innerText =
+                `Nice choice, ${userName}!  Pili ka? ❤️`;
+        }
+    });
+
+    function chooseDate(type) {
+        document.getElementById("dateSection").innerHTML = `
+            <h2>Yay! 🎉</h2>
+            <p>${userName}, noted ms pretty  ${type}  💖</p>
+            <p> sabihin mo saaken ano napili mo sa chat! 😉</p>
+        `;
+    }
+</script>
+
+</body>
+</html>
